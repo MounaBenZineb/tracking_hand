@@ -1,0 +1,40 @@
+# Dexia real-arm calibration and safety defaults.
+# Tune each joint offset after manual calibration pass (J1..J7).
+
+# Shared offsets used by both:
+# - moveit_bridge/dexia_trajectory_bridge_node.py
+# - moveit_bridge/arduino_bridge_node.py
+/**:
+  ros__parameters:
+    calib_deg_offset_joint_1: 0.0
+    calib_deg_offset_joint_2: 0.0
+    calib_deg_offset_joint_3: 0.0
+    calib_deg_offset_joint_4: 0.0
+    calib_deg_offset_joint_5: 0.0
+    calib_deg_offset_joint_6: 0.0
+    calib_deg_offset_joint_7_left: 0.0
+
+# Optional node-specific safety defaults
+arduino_bridge:
+  ros__parameters:
+    # Avec bras.ino « référence » : SPD plus bas = pause plus longue dans loop() → bras plus lent/doux.
+    default_speed: 28
+    deadband_deg: 0.5
+    auto_mode: true
+    serial_timeout: 2.0
+    # bras.ino : cmd N → index N-1 → servoChannels[]. Miroir sur PCA ch 2 → index 2 → cmd **3** (pas 2).
+    joint_2_mirror_servo_index: 3
+    joint_2_mirror_invert: false
+    joint_2_mirror_deg_offset: 0.0
+    # joint_3 recul (angle URDF > 0) : servo série 4 (PCA 3)
+    joint_3_mirror_servo_index: 4
+    joint_3_mirror_invert: false
+    joint_3_mirror_deg_offset: 0.0
+
+dexia_trajectory_bridge:
+  ros__parameters:
+    min_point_delay_sec: 0.03
+    last_point_settle_sec: 0.10
+    joint_2_mirror_servo_index: 3
+    joint_2_mirror_invert: false
+    joint_2_mirror_deg_offset: 0.0

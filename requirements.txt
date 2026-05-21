@@ -1,0 +1,6 @@
+# Hand tracking Dexia — dépendances pip
+mediapipe>=0.10.9
+certifi>=2023.7.22
+numpy>=1.24.0
+pyserial>=3.5
+# OpenCV : préférer sudo apt install python3-opencv
